@@ -1,0 +1,6 @@
+scripts/store-link/bin/
+scripts/store-link/obj/
+dist/
+dist-test/
+*.user
+*.suo
