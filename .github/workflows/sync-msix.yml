@@ -2,12 +2,6 @@
 
 on:
   workflow_dispatch:
-    inputs:
-      force:
-        description: Rebuild the current version release
-        required: false
-        default: false
-        type: boolean
   schedule:
     # 10:47 Asia/Shanghai. The first mirror runs at 10:17.
     - cron: "47 2 * * *"
@@ -35,10 +29,5 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if ("${{ inputs.force }}" -eq "true") {
-            ./scripts/sync-release.ps1 -Force
-          } else {
-            ./scripts/sync-release.ps1
-          }
+        run: ./scripts/sync-release.ps1
 

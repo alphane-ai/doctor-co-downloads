@@ -1,7 +1,3 @@
-param(
-  [switch] $Force
-)
-
 $ErrorActionPreference = "Stop"
 $ProductId = "9PLM9XGG6VKS"
 $PackageIdentity = "OpenAI.Codex"
@@ -35,7 +31,7 @@ $version = $Matches.version
 $tag = "codex-app-$version"
 
 $existingRelease = gh release view $tag --json tagName 2>$null
-if ($LASTEXITCODE -eq 0 -and -not $Force) {
+if ($LASTEXITCODE -eq 0) {
   Write-Host "Release $tag already exists; no download is needed."
   exit 0
 }
