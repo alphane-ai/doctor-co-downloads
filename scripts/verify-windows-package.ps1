@@ -94,7 +94,12 @@ $manifest = [ordered]@{
     }
   }
 }
-$manifest | ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 -LiteralPath (Join-Path $OutDir "release-manifest.json")
+$manifestJson = $manifest | ConvertTo-Json -Depth 8
+[System.IO.File]::WriteAllText(
+  (Join-Path $OutDir "release-manifest.json"),
+  $manifestJson,
+  [System.Text.UTF8Encoding]::new($false)
+)
 
 [pscustomobject]@{
   Version = $version
