@@ -58,19 +58,19 @@ if ($LASTEXITCODE -eq 0 -and $latestJson) {
   }
 }
 
-$notes = @"
-Official Microsoft Store ChatGPT/Codex desktop MSIX, mirrored byte-for-byte.
-
-- Product ID: `$ProductId`
-- Identity: `$PackageIdentity`
-- Version: `$version`
-- Architecture: `$Architecture`
-- SHA-256: `$($report.Sha256)`
-- Authenticode: `$($report.SignatureStatus)`
-- Signer: `$($report.Signer)`
-
-This repository is an independent mirror and is not affiliated with OpenAI or Microsoft. Always verify `SHA256SUMS.txt`, the Microsoft Marketplace signature, and the Appx package identity before installation.
-"@
+$notes = @(
+  "Official Microsoft Store ChatGPT/Codex desktop MSIX, mirrored byte-for-byte."
+  ""
+  "- Product ID: $ProductId"
+  "- Identity: $PackageIdentity"
+  "- Version: $version"
+  "- Architecture: $Architecture"
+  "- SHA-256: $($report.Sha256)"
+  "- Authenticode: $($report.SignatureStatus)"
+  "- Signer: $($report.Signer)"
+  ""
+  "This repository is an independent mirror and is not affiliated with OpenAI or Microsoft. Always verify SHA256SUMS.txt, the Microsoft Marketplace signature, and the Appx package identity before installation."
+) -join "`r`n"
 
 gh release create $tag `
   $packagePath `
