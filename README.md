@@ -30,4 +30,4 @@ Doctor Co downloads from two independent public GitHub repositories, verifies th
 
 ## License and affiliation
 
-See [NOTICE.md](NOTICE.md). The mirror automation source contains MIT-licensed work adapted from Wangnov. The mirrored OpenAI application package is not relicensed by this repository. This project is not affiliated with OpenAI or Microsoft.
+See [NOTICE.md](NOTICE.md). The mirror automation source is licensed under **MIT + No Claude (`MITNC-1.0`, `LicenseRef-MITNC-1.0`)** — see [LICENSE](LICENSE) — and incorporates upstream MIT-licensed work adapted from Wangnov (`LICENSE-Wangnov-codex-app-mirror`). The mirrored OpenAI application package is not relicensed by this repository. This project is not affiliated with OpenAI or Microsoft.
